@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PlanejAI — Manual do professor</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm;
+    @bottom-center { content: "PlanejAI · Manual do professor · página " counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #8a8580; }
+  }
+  @page :first { @bottom-center { content: none; } }
+  :root {
+    --ink: #1c1917; --ink-2: #44403c; --muted: #78716c; --line: #e7e5e4;
+    --brand: #4f46e5; --brand-soft: #eef2ff; --brand-line: #c7d2fe;
+    --warn: #92400e; --warn-soft: #fffbeb; --warn-line: #fcd34d;
+    --ok-soft: #ecfdf5; --ok-line: #a7f3d0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.5pt/1.55 "Segoe UI", system-ui, sans-serif; color: var(--ink-2); background: #fff; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 2px solid var(--brand); break-after: avoid; }
+  h2 .num { color: var(--brand); margin-right: 2mm; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: var(--ink); }
+  code, kbd { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9.2pt; background: #f5f5f4; border: 1px solid var(--line); border-radius: 4px; padding: 0 1.2mm; color: var(--ink); white-space: nowrap; }
+  kbd { background: #fff; box-shadow: 0 1px 0 var(--line); }
+  section { break-before: page; }
+  .keep { break-inside: avoid; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { display: block; width: 90%; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; }
+  figure.narrow img { width: 62%; margin: 0 auto; }
+  figure.small img { width: 44%; margin: 0 auto; }
+  figure.mid img { width: 74%; margin: 0 auto; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 1.8mm; text-align: center; }
+  .note, .warn, .tip { border-radius: 8px; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .note { background: var(--brand-soft); border: 1px solid var(--brand-line); }
+  .warn { background: var(--warn-soft); border: 1px solid var(--warn-line); }
+  .tip  { background: var(--ok-soft); border: 1px solid var(--ok-line); }
+  .note p:last-child, .warn p:last-child, .tip p:last-child, .note ul:last-child, .warn ul:last-child { margin-bottom: 0; }
+  .label { display: block; font-size: 8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1mm; }
+  .note .label { color: var(--brand); } .warn .label { color: var(--warn); } .tip .label { color: #047857; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 2mm 2.5mm; border-bottom: 1px solid var(--line); }
+  th { font-size: 8.2pt; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fafaf9; }
+  tr { break-inside: avoid; }
+  td:first-child { white-space: nowrap; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2.6mm; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; }
+  .cmd { border: 1px solid var(--line); border-radius: 8px; padding: 3.5mm 4mm 2mm; margin: 0 0 4mm; break-inside: avoid; }
+  .cmd h3 { margin: 0 0 1.5mm; font-size: 12pt; }
+  .cmd h3 code { font-size: 11pt; background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand); }
+  .cmd .what { color: var(--ink); margin-bottom: 2mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .flow { display: flex; align-items: center; gap: 2mm; flex-wrap: wrap; margin: 3mm 0 4mm; }
+  .flow span { background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--ink); border-radius: 999px; padding: 1mm 3.5mm; font-size: 9.5pt; font-weight: 600; }
+  .flow i { color: var(--muted); font-style: normal; }
+
+  /* Capa */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .top { margin-top: 38mm; }
+  .logo { width: 24mm; height: 24mm; display: block; }
+  .cover h1 { font-size: 40pt; margin: 9mm 0 2mm; letter-spacing: -.02em; }
+  .cover .sub { font-size: 17pt; color: var(--brand); margin: 0 0 8mm; font-weight: 600; }
+  .cover .lead { font-size: 12pt; max-width: 135mm; color: var(--ink-2); }
+  .cover .meta { font-size: 9.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 4mm; }
+  .toc { list-style: none; padding: 0; margin: 8mm 0 0; columns: 2; column-gap: 10mm; font-size: 10.5pt; }
+  .toc li { margin-bottom: 2mm; break-inside: avoid; }
+  .toc b { color: var(--brand); margin-right: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<div class="cover">
+  <div class="top">
+    <img class="logo" src="../../apps/web/public/favicon.svg" alt="">
+    <h1>PlanejAI</h1>
+    <p class="sub">Manual do professor</p>
+    <p class="lead">Como usar o assistente pedagógico no dia a dia: cadastrar turmas e alunos, registrar aulas, faltas, avaliações e notas, acompanhar tudo pelo Painel de controle e ativar a pesquisa com IA.</p>
+    <ol class="toc">
+      <li><b>1</b>Conhecendo o PlanejAI</li>
+      <li><b>2</b>Primeiro acesso</li>
+      <li><b>3</b>A tela principal</li>
+      <li><b>4</b>Comandos: como funcionam</li>
+      <li><b>5</b>Os comandos, um a um</li>
+      <li><b>6</b>Perguntas livres ao assistente</li>
+      <li><b>7</b>Painel de controle</li>
+      <li><b>8</b>Configurando a IA (Gemini)</li>
+      <li><b>9</b>Cuidados, backup e dúvidas</li>
+    </ol>
+  </div>
+  <div class="meta">Versão de 27/11/2026 · As telas deste manual usam <strong>dados fictícios</strong> (professora, escola e alunos inventados).</div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2><span class="num">1</span>Conhecendo o PlanejAI</h2>
+  <p>O PlanejAI é um assistente para o professor organizar a rotina escolar <strong>conversando</strong>. Em vez de preencher várias telas, você digita um comando (por exemplo, <code>/cadastrar-falta</code>) e o sistema faz as perguntas, uma de cada vez, mostra um resumo e só grava depois que você confirma.</p>
+  <h3>O que dá para fazer</h3>
+  <ul>
+    <li><strong>Cadastrar</strong> turmas, alunos, aulas e avaliações.</li>
+    <li><strong>Fazer a chamada</strong> (faltas e faltas justificadas) e <strong>lançar notas</strong>.</li>
+    <li><strong>Acompanhar</strong> frequência, médias, notas pendentes e alunos que precisam de atenção no <strong>Painel de controle</strong>.</li>
+    <li><strong>Perguntar</strong> sobre os seus dados (“Quais aulas tenho hoje?”) sem gastar nada.</li>
+    <li><strong>Pesquisar com IA</strong> (Google Gemini), usando a sua própria chave, para ideias de aula e atividades.</li>
+  </ul>
+  <h3>Onde ficam os seus dados</h3>
+  <p>Tudo fica <strong>no seu computador</strong>, na pasta <code>C:\PlanejAI</code>. Não há login, nuvem nem servidor da escola: o sistema só pode ser acessado do próprio computador em que está instalado.</p>
+  <div class="note"><span class="label">Importante</span>
+    <p>Como os dados ficam só neste computador, faça cópias de segurança de vez em quando (veja o capítulo 9). Se o computador for formatado sem backup, os dados se perdem.</p>
+  </div>
+  <h3>Abrindo o sistema</h3>
+  <ol class="steps">
+    <li>Dê dois cliques em <strong>PlanejAI.exe</strong>. Não é preciso instalar nada.</li>
+    <li>Abre uma <strong>janela preta</strong> (o “motor” do sistema) e, em seguida, o navegador com o PlanejAI.</li>
+    <li>Use o sistema normalmente no navegador. <strong>Não feche a janela preta</strong> enquanto estiver usando.</li>
+    <li>Para sair, feche a janela preta. Tudo o que foi confirmado já está salvo.</li>
+  </ol>
+  <div class="warn"><span class="label">Aviso do Windows</span>
+    <p>Na primeira vez, o Windows pode mostrar “O Windows protegeu o computador”. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. Se o computador for da escola e o aviso não permitir continuar, fale com o responsável pela informática.</p>
+  </div>
+  <p>Se você clicar no <strong>PlanejAI.exe</strong> com o sistema já aberto, ele só abre o navegador de novo. Nunca roda duas vezes ao mesmo tempo.</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2><span class="num">2</span>Primeiro acesso</h2>
+  <p>Na primeira vez, o PlanejAI pede o <strong>seu nome</strong> e a <strong>escola</strong> em que você leciona. Cidade, UF e rede são opcionais. Clique em <strong>Começar</strong>.</p>
+  <figure class="narrow"><img src="img/01-primeiro-acesso.jpg" alt="Tela de boas-vindas com os campos Seu nome, Escola, Cidade, UF e Rede"><figcaption>Figura 1 — Tela de boas-vindas (aparece só uma vez).</figcaption></figure>
+  <p>O sistema começa <strong>vazio</strong>, sem dados de exemplo. Se você dá aula em mais de uma escola, cadastre a primeira agora e as outras depois, pelo seletor de escola (capítulo 3).</p>
+  <div class="tip"><span class="label">Ordem recomendada para começar</span>
+    <div class="flow"><span>/cadastrar-turma</span><i>→</i><span>/cadastrar-alunos</span><i>→</i><span>/cadastrar-aula</span><i>→</i><span>/cadastrar-falta</span><i>→</i><span>/cadastrar-avaliacao</span><i>→</i><span>/lancar-nota</span></div>
+    <p>Cada etapa depende da anterior: só dá para lançar nota de uma avaliação cadastrada, numa turma que já tem alunos.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2><span class="num">3</span>A tela principal</h2>
+  <figure class="mid"><img src="img/02-assistente-inicio.jpg" alt="Tela inicial do Assistente"><figcaption>Figura 2 — Tela inicial do Assistente, com o Resumo à direita.</figcaption></figure>
+  <table>
+    <tr><th>Parte da tela</th><th>Para que serve</th></tr>
+    <tr><td><strong>Barra lateral</strong> (esquerda)</td><td><strong>Nova conversa</strong>, os botões <strong>Assistente</strong> e <strong>Painel de controle</strong> e a lista de conversas <strong>Recentes</strong>. Passe o mouse sobre uma conversa para excluí-la.</td></tr>
+    <tr><td><strong>Seletor de escola</strong> (topo)</td><td>Escolhe a escola com que você está trabalhando. O painel, o resumo, as respostas e os comandos passam a usar <strong>só os dados dela</strong>. Com mais de uma escola, aparece também “Todas as escolas”. Para cadastrar outra escola, abra o seletor e escolha <strong>+ Adicionar escola…</strong>.</td></tr>
+    <tr><td><strong>Caixa de mensagem</strong></td><td>Onde você digita comandos e perguntas. <kbd>Enter</kbd> envia; <kbd>Shift</kbd>+<kbd>Enter</kbd> pula linha.</td></tr>
+    <tr><td><strong>Atalhos</strong></td><td>Os quatro cartões abaixo da caixa (Agenda do dia, Alunos em atenção, Frequência, Cadastrar turma) enviam a pergunta ou o comando com um clique.</td></tr>
+    <tr><td><strong>Resumo</strong> (direita)</td><td>Turmas, alunos, frequência e média, as aulas de hoje e os alunos que precisam de atenção. O botão no canto superior direito mostra ou esconde o painel; <strong>Abrir painel completo</strong> leva ao Painel de controle.</td></tr>
+    <tr><td><strong>Tema</strong> (rodapé da barra lateral)</td><td><strong>Claro</strong>, <strong>Escuro</strong> ou <strong>Sistema</strong> (segue o tema do Windows).</td></tr>
+  </table>
+  <div class="note"><span class="label">Escola escolhida</span>
+    <p>O sistema lembra a última escola escolhida. Se algo “sumiu” do painel, confira primeiro se a escola certa está selecionada no topo.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2><span class="num">4</span>Comandos: como funcionam</h2>
+  <p>Comandos são as ações que <strong>gravam</strong> informações. Todos começam com uma barra (<code>/</code>). Digite <code>/</code> na caixa de mensagem para ver a lista e escolha com o mouse ou com as setas e <kbd>Enter</kbd>.</p>
+  <figure><img src="img/03-menu-comandos.jpg" alt="Lista de comandos aberta ao digitar barra"><figcaption>Figura 3 — Ao digitar <code>/</code>, aparece a lista de comandos com uma explicação de cada um.</figcaption></figure>
+  <h3>O caminho de todo comando</h3>
+  <div class="flow"><span>1. Perguntas</span><i>→</i><span>2. Resumo para conferir</span><i>→</i><span>3. Confirmar</span><i>→</i><span>4. Gravado</span><i>→</i><span>5. Próximo registro</span></div>
+  <ul>
+    <li><strong>Perguntas:</strong> o sistema pergunta um dado por vez. Quando há opções, elas aparecem como <strong>botões</strong>: é só clicar. Também dá para digitar.</li>
+    <li><strong>Perguntas automáticas:</strong> se só existe uma resposta possível (por exemplo, você tem uma única turma), o sistema já preenche e avisa, sem perguntar.</li>
+    <li><strong>Campos opcionais:</strong> aparecem com “(opcional)”. Para deixar em branco, responda <strong>Pular</strong>.</li>
+    <li><strong>Conferência:</strong> antes de gravar, aparece um cartão amarelo de <strong>Confirmação necessária</strong>. Nada é salvo até você clicar em <strong>Confirmar</strong>.</li>
+    <li><strong>Correções:</strong> se a resposta não estiver no formato esperado, o sistema explica o problema e pergunta de novo.</li>
+  </ul>
+  <h3>Modo contínuo: o comando continua aberto</h3>
+  <p>Depois de gravar, o comando <strong>não termina</strong>: o sistema já começa o próximo registro do mesmo tipo (outra turma, outra chamada, mais notas…). Assim você cadastra vários seguidos sem digitar o comando de novo.</p>
+  <p>Enquanto um comando estiver aberto, aparece acima da caixa de mensagem a barra <strong>Em andamento</strong>, com o nome do comando e o botão <strong>Cancelar</strong>.</p>
+  <div class="note"><span class="label">Como sair de um comando</span>
+    <ul>
+      <li>Clique em <strong>Cancelar</strong> na barra “Em andamento”, ou</li>
+      <li>digite <code>/cancelar</code> e envie.</li>
+    </ul>
+    <p>O que você já confirmou <strong>continua salvo</strong>; só o registro que estava pela metade é descartado.</p>
+  </div>
+  <p>Os comandos de IA (<code>/pesquisar</code>, <code>/configurar-ia</code> e <code>/remover-chave-ia</code>) não usam o modo contínuo: terminam sozinhos.</p>
+</section>
+
+<div class="cont">
+  <h3 >Exemplo completo: fazendo a chamada</h3>
+  <p>Veja o <code>/cadastrar-falta</code> do começo ao fim. A professora tem uma só turma, então a turma é escolhida automaticamente.</p>
+  <figure class="mid"><img src="img/04-comando-pergunta.jpg" alt="Comando perguntando o dia da chamada"><figcaption>Figura 4 — O sistema já preencheu a turma e pergunta o dia. Os botões com as datas mais recentes podem ser clicados.</figcaption></figure>
+  <figure class="mid"><img src="img/05-comando-chamada.jpg" alt="Lista de alunos com a situação atual de cada um"><figcaption>Figura 5 — A lista mostra a situação atual de cada aluno. Basta enviar quem faltou, um por linha.</figcaption></figure>
+</div>
+<div class="cont">
+  <figure class="mid"><img src="img/06-confirmacao.jpg" alt="Cartão de confirmação com o antes e depois"><figcaption>Figura 6 — Antes de gravar, o resumo mostra o “antes” e o “agora”. Clique em <strong>Confirmar</strong>.</figcaption></figure>
+  <figure class="mid"><img src="img/07-modo-continuo.jpg" alt="Chamada gravada e nova chamada iniciada"><figcaption>Figura 7 — Gravado! O comando continua aberto e já pergunta o dia da próxima chamada.</figcaption></figure>
+  <figure class="mid"><img src="img/08-cancelar.jpg" alt="Saindo do comando com /cancelar"><figcaption>Figura 8 — Ao enviar <code>/cancelar</code>, o comando é encerrado e o que já foi confirmado continua salvo.</figcaption></figure>
+</div>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2><span class="num">5</span>Os comandos, um a um</h2>
+  <h3>Formas de responder que valem para todos</h3>
+  <table>
+    <tr><th>Quando pedir</th><th>Você pode responder</th></tr>
+    <tr><td>Datas</td><td><code>hoje</code>, <code>ontem</code>, um dia da semana (<code>segunda</code>), <code>25/11</code> ou <code>25/11/2026</code></td></tr>
+    <tr><td>Horário</td><td><code>08:00</code> ou <code>8h</code>, ou <strong>Pular</strong></td></tr>
+    <tr><td>Alunos</td><td>Nome completo, só parte do nome (<code>Bruno</code>) ou a matrícula, <strong>um por linha</strong></td></tr>
+    <tr><td>Notas</td><td>Com vírgula ou ponto: <code>7,5</code> ou <code>7.5</code></td></tr>
+    <tr><td>Várias linhas</td><td>Use <kbd>Shift</kbd>+<kbd>Enter</kbd> para pular linha ou cole direto de uma planilha</td></tr>
+  </table>
+
+  <div class="cmd">
+    <h3><code>/cadastrar-turma</code></h3>
+    <p class="what">Cria uma turma e vincula você a uma disciplina nela.</p>
+    <ul>
+      <li>Pergunta: <strong>ano letivo</strong>, <strong>nome da turma</strong> (ex.: 7º B), <strong>série</strong> (opcional), <strong>turno</strong> (opcional) e a <strong>disciplina</strong> que você vai lecionar.</li>
+      <li>A turma é criada na escola escolhida no topo. Em “Todas as escolas”, o sistema pergunta em qual escola.</li>
+      <li>Se a disciplina ainda não existir na escola, ela é criada junto.</li>
+    </ul>
+  </div>
+
+  <div class="cmd">
+    <h3><code>/cadastrar-alunos</code></h3>
+    <p class="what">Matricula vários alunos de uma vez numa turma sua (até 60 por envio).</p>
+    <ul>
+      <li>Envie um aluno por linha. A matrícula é opcional, depois de ponto e vírgula: <code>Ana Clara Souza; JF-0101</code>.</li>
+      <li>Se já existir um aluno com a mesma matrícula na escola, ele só é matriculado na turma, sem cadastro repetido. Quem já está na turma é ignorado.</li>
+    </ul>
+  </div>
+
+  <div class="cmd">
+    <h3><code>/cadastrar-aula</code></h3>
+    <p class="what">Registra uma aula: turma e disciplina, data e conteúdo (opcional).</p>
+    <ul>
+      <li><strong>Data de hoje ou passada:</strong> é uma aula dada, e todos os alunos ativos ficam <strong>presentes</strong>. Depois, use <code>/cadastrar-falta</code> para marcar quem faltou.</li>
+      <li><strong>Data futura:</strong> fica como <strong>aula prevista</strong>, sem chamada.</li>
+      <li>Mais de uma aula no mesmo dia vira 1ª aula, 2ª aula…</li>
+    </ul>
+  </div>
+
+  <div class="cmd">
+    <h3><code>/cadastrar-falta</code></h3>
+    <p class="what">Faz a chamada de uma aula: você informa só quem faltou; os demais ficam presentes.</p>
+    <ul>
+      <li>Pergunta a turma, o <strong>dia</strong> e, se houver mais de uma aula no dia, <strong>qual aula</strong>.</li>
+      <li>Envie quem faltou, um por linha: <code>Pedro</code> para falta e <code>Beatriz; justificada</code> para falta justificada. Se ninguém faltou, responda <code>ninguém</code>.</li>
+      <li>Se ainda não havia aula registrada no dia, ela é registrada junto com a chamada.</li>
+      <li><strong>Errou?</strong> Faça a chamada do mesmo dia de novo: a nova substitui a anterior, e o sistema mostra o que muda.</li>
+    </ul>
+  </div>
+
+  <div class="cmd">
+    <h3><code>/cadastrar-avaliacao</code></h3>
+    <p class="what">Cadastra uma prova, trabalho ou teste de uma turma sua.</p>
+    <ul>
+      <li>Pergunta: <strong>nome</strong> (ex.: Prova 1), <strong>data</strong>, <strong>horário</strong> (opcional), <strong>nota máxima</strong> (opcional, padrão 10) e <strong>peso</strong> na média (opcional, padrão 1).</li>
+      <li>O tipo (prova, trabalho, teste…) é reconhecido pelo nome, e o <strong>bimestre</strong> pela data.</li>
+      <li>Não é possível ter duas avaliações com o mesmo nome na mesma turma e disciplina.</li>
+    </ul>
+    <div class="warn" style="margin-bottom:2mm"><span class="label">Bimestres</span><p>Se a escola ainda não tiver bimestres cadastrados no ano, o sistema cria quatro períodos padrão: jan–abr, mai–jul, ago–set e out–dez. Confirme com a coordenação se esse calendário vale para a sua escola.</p></div>
+  </div>
+
+  <div class="cmd">
+    <h3><code>/lancar-nota</code></h3>
+    <p class="what">Lança ou corrige as notas de uma avaliação.</p>
+    <ul>
+      <li>Escolha a turma e a avaliação. A lista mostra cada aluno com a nota atual.</li>
+      <li>Envie um aluno por linha com a nota no fim: <code>Pedro Henrique; 7,5</code> ou <code>Beatriz 8</code>.</li>
+      <li>Pode mandar só parte da turma e completar depois. Na correção de uma nota, a confirmação mostra o valor anterior.</li>
+    </ul>
+  </div>
+
+  <h3 style="break-before: page; margin-top: 0">Corrigir ou apagar: <code>/editar</code> e <code>/excluir</code></h3>
+  <p>Os dois comandos começam perguntando <strong>o que</strong> você quer corrigir ou apagar: <strong>Escola</strong>, <strong>Turma</strong>, <strong>Aluno</strong>, <strong>Aula</strong> ou <strong>Avaliação</strong>. Dá para pular essa pergunta escrevendo direto, por exemplo <code>/editar turma</code> ou <code>/excluir aula</code>. Depois, o sistema pede a turma (quando precisa) e o item.</p>
+
+  <div class="cmd">
+    <h3><code>/editar</code></h3>
+    <p class="what">Corrige um dado já cadastrado, um campo por vez, mostrando o <strong>antes</strong> e o <strong>depois</strong>.</p>
+    <table>
+      <tr><th>Item</th><th>O que dá para mudar</th></tr>
+      <tr><td>Escola</td><td>Nome, cidade, UF e rede</td></tr>
+      <tr><td>Turma</td><td>Nome, série/ano escolar e turno</td></tr>
+      <tr><td>Aluno</td><td>Nome e matrícula</td></tr>
+      <tr><td>Aula</td><td>Data e conteúdo</td></tr>
+      <tr><td>Avaliação</td><td>Nome, data, horário, nota máxima e peso</td></tr>
+    </table>
+    <ul>
+      <li>Campos opcionais (cidade, turno, matrícula, horário…) podem ser apagados com o botão <strong>Deixar em branco</strong>.</li>
+      <li>O sistema recusa o que deixaria os dados incoerentes. Não aceita turma ou avaliação com nome repetido, nem matrícula que já é de outro aluno. Também não aceita nota máxima menor que uma nota já lançada, nem aula com chamada numa data futura.</li>
+      <li>Mudar a data de uma avaliação pode trocar o bimestre, e o sistema avisa. Se uma aula <strong>prevista</strong> passar para hoje ou para uma data passada, ela vira aula dada, com todos presentes.</li>
+      <li>Faltas e notas continuam sendo corrigidas pelos próprios comandos: <code>/cadastrar-falta</code> e <code>/lancar-nota</code>.</li>
+    </ul>
+  </div>
+  <figure class="small"><img src="img/12-editar-confirmacao.jpg" alt="Confirmação do /editar com antes e depois"><figcaption>Figura 9 — No <code>/editar</code>, a confirmação mostra o valor antigo e o novo.</figcaption></figure>
+
+  <div class="cmd">
+    <h3><code>/excluir</code></h3>
+    <p class="what">Apaga uma escola, turma, aula ou avaliação, ou tira um aluno da turma.</p>
+    <ul>
+      <li>Antes de apagar, o sistema mostra <strong>tudo o que sai junto</strong>. Ao apagar uma aula, a chamada dela sai junto; ao apagar uma avaliação, as notas.</li>
+      <li><strong>Turma e escola com dados:</strong> como a exclusão leva junto alunos, aulas, avaliações e notas, o sistema pede que você <strong>digite o nome</strong> da turma ou da escola para confirmar.</li>
+      <li>A <strong>única escola</strong> cadastrada não pode ser excluída. Para mudar os dados dela, use <code>/editar</code>.</li>
+    </ul>
+    <p><strong>Aluno:</strong> o sistema pergunta o que aconteceu.</p>
+    <ul>
+      <li><strong>Foi transferido(a)</strong> ou <strong>Deixou de frequentar</strong>: o aluno sai da chamada e das próximas listas da turma, mas as faltas e notas já lançadas <strong>continuam</strong> no histórico. Use estas opções no dia a dia.</li>
+      <li><strong>Apagar o cadastro</strong>: só para aluno lançado por engano. Remove o aluno de todas as turmas e apaga todo o histórico dele.</li>
+    </ul>
+    <div class="warn" style="margin-bottom:2mm"><span class="label">Não há lixeira</span><p>O que é excluído não volta. Antes de excluir uma turma ou uma escola, faça uma cópia de segurança da pasta <code>C:\PlanejAI</code> (capítulo 9).</p></div>
+  </div>
+  <div class="two">
+    <figure><img src="img/13-excluir-aluno.jpg" alt="/excluir aluno perguntando o que aconteceu"><figcaption>Figura 10 — Para aluno, transferência e desistência mantêm o histórico.</figcaption></figure>
+    <figure><img src="img/14-excluir-turma.jpg" alt="/excluir turma pedindo o nome digitado"><figcaption>Figura 11 — Turma com dados: o sistema lista o que sai junto e pede o nome.</figcaption></figure>
+  </div>
+
+  <h3>Outros comandos</h3>
+  <table>
+    <tr><th>Comando</th><th>O que faz</th></tr>
+    <tr><td><code>/pesquisar</code></td><td>Faz uma pergunta à IA (Gemini). Ex.: <code>/pesquisar ideias de atividade sobre frações para o 7º ano</code>. Precisa da IA configurada (capítulo 8).</td></tr>
+    <tr><td><code>/configurar-ia</code></td><td>Cadastra ou troca a sua chave do Gemini.</td></tr>
+    <tr><td><code>/remover-chave-ia</code></td><td>Apaga a chave cadastrada no PlanejAI (pede confirmação).</td></tr>
+    <tr><td><code>/cancelar</code></td><td>Sai do comando em andamento.</td></tr>
+    <tr><td><code>/ajuda</code></td><td>Mostra a lista de comandos.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section style="break-before: auto; margin-top: 9mm">
+  <h2><span class="num">6</span>Perguntas livres ao assistente</h2>
+  <p>Tudo o que você escreve <strong>sem a barra</strong> é uma pergunta sobre os seus dados. Essas respostas são montadas pelo próprio PlanejAI, <strong>sem IA</strong> e sem custo. Alguns exemplos:</p>
+  <ul>
+    <li>“Quais aulas tenho hoje?”</li>
+    <li>“Quais alunos precisam de atenção?”</li>
+    <li>“Como está a frequência por turma?”</li>
+    <li>“Como estão as notas do 7º A?”</li>
+  </ul>
+  <p>As perguntas livres <strong>não gravam</strong> nada. Para registrar faltas, notas etc., use os comandos <code>/</code>. Quando a pergunta pede um registro, o assistente indica o comando certo.</p>
+  <div class="note"><span class="label">Histórico das conversas</span>
+    <p>As conversas ficam guardadas no navegador deste computador. Os dados escolares (turmas, alunos, notas) ficam na pasta <code>C:\PlanejAI</code>. Excluir uma conversa <strong>não apaga</strong> nenhum registro.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h2><span class="num">7</span>Painel de controle</h2>
+  <p>O Painel de controle reúne num só lugar a situação das suas turmas. Ele mostra os dados da escola escolhida no topo e se atualiza sempre que um comando grava algo; o botão <strong>Atualizar</strong> recarrega manualmente.</p>
+  <figure><img src="img/09a-painel-topo.jpg" alt="Parte de cima do Painel de controle"><figcaption>Figura 12 — Indicadores, frequência diária, aulas de hoje, frequência por turma e alunos que precisam de atenção.</figcaption></figure>
+</section>
+<div class="cont">
+  <h3 >Indicadores do topo</h3>
+  <table>
+    <tr><th>Indicador</th><th>O que mostra</th></tr>
+    <tr><td>Escolas</td><td>Quantas escolas e turmas estão no painel</td></tr>
+    <tr><td>Alunos ativos</td><td>Matrículas ativas nas suas turmas</td></tr>
+    <tr><td>Aulas hoje</td><td>Aulas registradas para hoje</td></tr>
+    <tr><td>Frequência</td><td>Presença geral e total de faltas no período. Fica em alerta quando está abaixo da frequência mínima da escola</td></tr>
+    <tr><td>Média geral</td><td>Média das notas lançadas e quantos alunos já foram avaliados</td></tr>
+    <tr><td>Atenção</td><td>Quantos alunos precisam de atenção e quantas notas estão pendentes</td></tr>
+  </table>
+  <h3>Quadros</h3>
+  <ul>
+    <li><strong>Frequência diária:</strong> presença em cada aula dada nos últimos 30 dias. A linha laranja é a frequência mínima exigida (75% no exemplo).</li>
+    <li><strong>Aulas de hoje:</strong> as aulas do dia, marcadas como “Dada” ou prevista.</li>
+    <li><strong>Frequência por turma:</strong> clique numa turma para ver as faltas dela no Assistente.</li>
+    <li><strong>Alunos que precisam de atenção:</strong> quem está abaixo da frequência mínima, abaixo da média ou com nota pendente. As etiquetas mostram o motivo: <em>Frequência baixa</em>, <em>Média abaixo</em>, <em>nota pendente</em>.</li>
+    <li><strong>Avaliações:</strong> cada avaliação com data, horário, peso, média e quantas notas já foram lançadas. <strong>Ver pendentes</strong> lista quem está sem nota.</li>
+    <li><strong>Calendário:</strong> próximos feriados e eventos, quando houver.</li>
+    <li><strong>Alunos:</strong> tabela com faltas, frequência, média e situação de cada aluno. Dá para buscar por nome ou matrícula, filtrar por turma e marcar “Só quem precisa de atenção”. <strong>Analisar</strong> abre o resumo do aluno no Assistente.</li>
+  </ul>
+  <p>Os botões <strong>Perguntar à IA</strong> nos quadros abrem o Assistente com a pergunta pronta. Essas respostas também vêm dos seus dados e <strong>não gastam</strong> a cota do Gemini.</p>
+  <figure><img src="img/09b-painel-baixo.jpg" alt="Parte de baixo do Painel de controle"><figcaption>Figura 13 — Avaliações, calendário e a tabela de alunos.</figcaption></figure>
+</div>
+<div class="cont">
+  <h3 >Modo escuro</h3>
+  <p>No rodapé da barra lateral, escolha <strong>Escuro</strong> para usar o sistema com fundo escuro, mais confortável à noite. <strong>Sistema</strong> segue o tema do Windows.</p>
+  <figure><img src="img/10-painel-escuro.jpg" alt="Painel de controle no modo escuro"><figcaption>Figura 14 — Painel de controle no modo escuro.</figcaption></figure>
+</div>
+
+<!-- ============ 8 ============ -->
+<section>
+  <h2><span class="num">8</span>Configurando a IA (Gemini)</h2>
+  <p>A IA é usada <strong>apenas</strong> no comando <code>/pesquisar</code>, para pedir ideias de atividades, explicações, planos de aula etc. Todo o resto do PlanejAI funciona sem ela.</p>
+  <p>Cada professor usa a <strong>própria chave</strong> do Google Gemini. Ela é gerada de graça no Google AI Studio com uma conta Google, e o uso conta na cota dessa chave. Os limites gratuitos são definidos pelo Google e podem mudar.</p>
+
+  <h3>Passo 1 — Criar a chave no Google AI Studio</h3>
+  <ol class="steps">
+    <li>No navegador, acesse <strong>aistudio.google.com/apikey</strong> e entre com a sua conta Google.</li>
+    <li>Na página <strong>Chaves de API</strong>, clique em <strong>Criar chave de API</strong> (canto superior direito). Com o Google em inglês, o botão aparece como <em>Create API key</em>.</li>
+  </ol>
+  <figure><img src="img/aistudio-1-lista.png" alt="Página Chaves de API do Google AI Studio com o botão Criar chave de API"><figcaption>Figura 15 — Botão “Criar chave de API” no Google AI Studio.</figcaption></figure>
+</section>
+<div class="cont">
+  <div class="keep"><ol class="steps" start="3" style="counter-reset: s 2">
+    <li>Dê um nome à chave (pode deixar “Gemini API Key”), escolha o projeto (pode deixar o projeto padrão) e clique em <strong>Criar chave</strong>.</li>
+  </ol>
+  <figure class="mid"><img src="img/aistudio-2-criar.png" alt="Janela Criar uma nova chave com o botão Criar chave"><figcaption>Figura 16 — Janela “Criar uma nova chave”.</figcaption></figure></div>
+  <div class="keep"><ol class="steps" style="counter-reset: s 3">
+    <li>Na janela <strong>Detalhes da chave de API</strong>, clique em <strong>Copiar chave</strong> (ou no ícone de copiar ao lado da chave).</li>
+  </ol>
+  <figure class="mid"><img src="img/aistudio-3-copiar.png" alt="Janela Detalhes da chave de API com o botão Copiar chave"><figcaption>Figura 17 — Copie a chave. Neste manual ela foi ocultada de propósito.</figcaption></figure></div>
+  <div class="warn"><span class="label">A chave é como uma senha</span>
+    <ul>
+      <li>Não envie a chave por e-mail, WhatsApp ou grupos, e não a coloque em documentos.</li>
+      <li>Se a chave vazar, apague-a no AI Studio (<strong>Excluir chave</strong>), crie outra e cadastre a nova no PlanejAI.</li>
+    </ul>
+  </div>
+</div>
+<div class="cont">
+  <h3 >Passo 2 — Cadastrar a chave no PlanejAI</h3>
+  <ol class="steps" style="counter-reset: s 4">
+    <li>No PlanejAI, digite <code>/configurar-ia</code> e envie. O sistema mostra o passo a passo e pede a chave.</li>
+    <li>Cole a chave na caixa de mensagem (<kbd>Ctrl</kbd>+<kbd>V</kbd>) e envie. O campo fica <strong>oculto</strong>, e a conversa guarda só os 4 últimos caracteres.</li>
+    <li>O PlanejAI testa a chave no Google e, se estiver tudo certo, responde “Pronto!”. A chave fica guardada <strong>criptografada</strong> neste computador.</li>
+  </ol>
+  <figure><img src="img/11-configurar-ia.jpg" alt="Comando /configurar-ia pedindo a chave"><figcaption>Figura 18 — O <code>/configurar-ia</code> explica o passo a passo e espera a chave no campo oculto.</figcaption></figure>
+  <div class="tip"><span class="label">Cole a chave só quando o sistema pedir</span>
+    <p>Se você colar uma chave numa mensagem comum, fora do <code>/configurar-ia</code>, ela vai parar no histórico da conversa. Use sempre o passo do comando, em que o campo fica oculto.</p>
+  </div>
+</div>
+<div class="cont">
+  <h3 >Passo 3 — Usar</h3>
+  <p>Digite <code>/pesquisar</code> seguido da pergunta. Exemplo:</p>
+  <p><code>/pesquisar sugira 3 atividades sobre frações para o 7º ano, com duração de 15 minutos</code></p>
+  <ul>
+    <li>A resposta indica qual modelo do Gemini respondeu. <strong>Confira as informações</strong> antes de usar em aula: a IA pode errar.</li>
+    <li>Se aparecer que a cota acabou, espere um pouco e tente de novo. A cota é da sua chave, no Google.</li>
+    <li>Para trocar a chave, rode <code>/configurar-ia</code> de novo. Para tirar a chave do PlanejAI, use <code>/remover-chave-ia</code>. Para desativá-la de vez, apague-a também no AI Studio.</li>
+  </ul>
+  <div class="warn"><span class="label">Privacidade dos alunos</span>
+    <p><strong>Não coloque dados pessoais de alunos</strong> (nomes, notas, situações familiares, saúde) nas pesquisas. O texto do <code>/pesquisar</code> é enviado ao Google, e no plano gratuito o Google pode usar o conteúdo enviado para melhorar os produtos dele (veja os termos da Gemini API). Em caso de dúvida sobre o que pode ser compartilhado, consulte a coordenação ou a direção da escola.</p>
+  </div>
+  <p>O <code>/pesquisar</code> é o <strong>único</strong> comando que envia algo para fora do computador. As perguntas livres, o Painel e todos os outros comandos funcionam só com os dados locais.</p>
+</div>
+
+<!-- ============ 9 ============ -->
+<section>
+  <h2><span class="num">9</span>Cuidados, backup e dúvidas</h2>
+  <h3>Cópia de segurança (backup)</h3>
+  <ol class="steps">
+    <li>Feche o PlanejAI (feche a janela preta).</li>
+    <li>Copie a pasta <code>C:\PlanejAI</code> inteira para um pendrive, HD externo ou outro local seguro.</li>
+    <li>Para restaurar, com o sistema fechado, coloque a pasta de volta em <code>C:\</code> e abra o PlanejAI.</li>
+  </ol>
+  <div class="warn"><span class="label">Dados de alunos</span>
+    <p>A pasta <code>C:\PlanejAI</code> tem dados pessoais dos alunos. Guarde as cópias em local seguro e não as compartilhe. Siga as orientações da escola sobre proteção de dados.</p>
+  </div>
+  <h3>Dúvidas frequentes</h3>
+  <table>
+    <tr><th>Situação</th><th>O que fazer</th></tr>
+    <tr><td>O navegador não abriu</td><td>Com a janela preta aberta, acesse <strong>http://127.0.0.1:3790</strong> no navegador.</td></tr>
+    <tr><td>A página não carrega</td><td>Verifique se a janela preta continua aberta. Se foi fechada, abra o <strong>PlanejAI.exe</strong> de novo.</td></tr>
+    <tr><td>Sumiu uma turma ou aluno do painel</td><td>Confira a escola selecionada no topo da tela.</td></tr>
+    <tr><td>Cadastrei algo errado</td><td>Use <code>/editar</code> para corrigir escola, turma, aluno, aula ou avaliação, e <code>/excluir</code> para apagar. Faltas e notas são refeitas pelo mesmo comando (<code>/cadastrar-falta</code> e <code>/lancar-nota</code>).</td></tr>
+    <tr><td>O comando ficou “preso”</td><td>Clique em <strong>Cancelar</strong> na barra “Em andamento” ou envie <code>/cancelar</code>. Um comando parado por mais de 30 minutos expira sozinho.</td></tr>
+    <tr><td>“O Google recusou essa chave”</td><td>Copie a chave de novo, inteira e sem espaços, ou crie outra no AI Studio.</td></tr>
+    <tr><td>Troquei de computador</td><td>Leve o <strong>PlanejAI.exe</strong> e a pasta <code>C:\PlanejAI</code>. O histórico das conversas não vai junto (fica no navegador). Se a chave da IA não funcionar no computador novo, cadastre-a de novo com <code>/configurar-ia</code>.</td></tr>
+  </table>
+  <p style="margin-top:6mm; color: var(--muted); font-size: 9pt;">Dúvidas sobre regras da escola (calendário de bimestres, frequência mínima, critérios de média) devem ser confirmadas com a coordenação pedagógica. O PlanejAI pode cometer erros: confira as informações importantes antes de lançar.</p>
+</section>
+
+</body>
+</html>

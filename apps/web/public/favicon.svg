@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>PlanejAI</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0BB5F4"/>
+      <stop offset="0.5" stop-color="#2F5BFF"/>
+      <stop offset="1" stop-color="#7B2FF7"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="40" cy="28" r="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bubble" x1="190" y1="54" x2="70" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0.55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCDDFF"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="102" y1="78" x2="158" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F6BFF"/>
+      <stop offset="1" stop-color="#6B2FF5"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#bg)"/>
+  <rect width="256" height="256" rx="60" fill="url(#shine)"/>
+  <!-- "P" em forma de balão de conversa -->
+  <path fill="url(#bubble)" d="M100 52H140A54 54 0 0 1 140 160H128L86 199Q70 212 70 192V82A30 30 0 0 1 100 52Z"/>
+  <!-- brilho de IA -->
+  <path fill="url(#spark)" d="M131 76C134 95 141 102 160 106C141 110 134 117 131 136C128 117 121 110 102 106C121 102 128 95 131 76Z"/>
+</svg>

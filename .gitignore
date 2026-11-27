@@ -1,0 +1,32 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# Variáveis de ambiente (nunca versionar segredos)
+.env
+.env.*
+!.env.example
+
+# Banco local de desenvolvimento (PGlite)
+.dados-dev/
+apps/api/.dados-dev/
+
+# Executável (npm run build:exe)
+build/
+release/
+apps/web/dist-desktop/
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
